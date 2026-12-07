@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ====== GANTI BAGIAN INI ====== -->
+  <title>E-Perangkat</title>
+  <meta name="description" content="Aplikasi verifikasi perangkat ajar">
+  <meta property="og:title" content="E-Perangkat">
+  <meta property="og:description" content="Deskripsi singkat aplikasi Anda">
+  <!-- Favicon (opsional): ganti dengan URL gambar logo Anda -->
+  <link rel="icon" href="https://drive.google.com/file/d/1r2AGEQ-YpbOFfV-GhPVjrfvcF0rOykh4/view?usp=drive_link">
+  <!-- ============================== -->
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #ffffff; font-family: Arial, sans-serif; }
+
+    iframe {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: none;
+    }
+
+    /* Loading screen */
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      transition: opacity 0.4s ease;
+    }
+    #loader.hide { opacity: 0; pointer-events: none; }
+    .spinner {
+      width: 48px; height: 48px;
+      border: 5px solid #e5e7eb;
+      border-top-color: #2563eb;
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+    }
+    #loader p { margin-top: 16px; color: #6b7280; font-size: 15px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+  <div id="loader">
+    <div class="spinner"></div>
+    <p>Memuat aplikasi...</p>
+  </div>
+
+  <!-- ====== GANTI URL DI BAWAH DENGAN URL WEB APP GOOGLE SCRIPT ANDA ====== -->
+  <iframe
+    id="app"
+    src="https://script.google.com/macros/s/AKfycbxQp4kEmHa0129197LeuV95Pvg-2uhqjXAMx-_xIWBOrynz-Mmg-8_xnQbDiHOdyRCXpw/exec"
+    allow="clipboard-write; fullscreen"
+    title="Aplikasi">
+  </iframe>
+  <!-- ===================================================================== -->
+
+  <script>
+    const frame = document.getElementById('app');
+    const loader = document.getElementById('loader');
+    frame.addEventListener('load', () => loader.classList.add('hide'));
+    // Jaga-jaga: sembunyikan loader setelah 8 detik
+    setTimeout(() => loader.classList.add('hide'), 8000);
+  </script>
+
+</body>
+</html>
